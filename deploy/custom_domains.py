@@ -23,23 +23,21 @@ target = project["result"]["subdomain"]
 failed = False
 
 for host, zone in DOMAINS:
+    # DNS record (optional: skipped if the token has no zone access;
+    # then add the CNAME by hand: host -> target, proxied)
     z = requests.get(f"{api}/zones", headers=h, params={"name": zone}).json()
     if not z.get("success") or not z["result"]:
-        print(f"Zone {zone} not found / no access:", z.get("errors"))
-        failed = True
-        continue
-    zone_id = z["result"][0]["id"]
-
-    # DNS record
-    body = {"type": "CNAME", "name": host, "content": target, "proxied": True}
-    existing = requests.get(f"{api}/zones/{zone_id}/dns_records", headers=h, params={"name": host}).json()
-    recs = existing.get("result") or []
-    if recs:
-        r = requests.put(f"{api}/zones/{zone_id}/dns_records/{recs[0]['id']}", headers=h, json=body).json()
+        print(f"No zone access for {zone}; skipping DNS. Add manually: CNAME {host} -> {target} (proxied)")
     else:
-        r = requests.post(f"{api}/zones/{zone_id}/dns_records", headers=h, json=body).json()
-    print(f"DNS {host} -> {target}: success={r.get('success')} {r.get('errors') or ''}")
-    failed |= not r.get("success")
+        zone_id = z["result"][0]["id"]
+        body = {"type": "CNAME", "name": host, "content": target, "proxied": True}
+        existing = requests.get(f"{api}/zones/{zone_id}/dns_records", headers=h, params={"name": host}).json()
+        recs = existing.get("result") or []
+        if recs:
+            r = requests.put(f"{api}/zones/{zone_id}/dns_records/{recs[0]['id']}", headers=h, json=body).json()
+        else:
+            r = requests.post(f"{api}/zones/{zone_id}/dns_records", headers=h, json=body).json()
+        print(f"DNS {host} -> {target}: success={r.get('success')} {r.get('errors') or ''}")
 
     # Pages custom domain
     r = requests.post(f"{api}/accounts/{ACCOUNT}/pages/projects/{PROJECT}/domains", headers=h, json={"name": host}).json()
