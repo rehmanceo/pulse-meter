@@ -1,5 +1,5 @@
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { Center, Container, Title, Collapse, Button, Box } from '@mantine/core'
+import { Center, Title, Collapse } from '@mantine/core'
 import { IconCircleCheck, IconAlertCircle, IconPlus, IconMinus } from '@tabler/icons-react'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from './MaintenanceAlert'
@@ -30,14 +30,14 @@ export default function OverallStatus({
   let groupedMonitor = (group && Object.keys(group).length > 0) || false
 
   let statusString = ''
-  let icon = <IconAlertCircle style={{ width: 64, height: 64, color: '#b91c1c' }} />
+  let icon = <IconAlertCircle style={{ width: 56, height: 56, color: 'var(--mx-down)' }} />
   if (state.overallUp === 0 && state.overallDown === 0) {
     statusString = t('No data yet')
   } else if (state.overallUp === 0) {
     statusString = t('All systems not operational')
   } else if (state.overallDown === 0) {
     statusString = t('All systems operational')
-    icon = <IconCircleCheck style={{ width: 64, height: 64, color: '#059669' }} />
+    icon = <IconCircleCheck style={{ width: 56, height: 56, color: 'var(--mx-ok)' }} />
   } else {
     statusString = t('Some systems not operational', {
       down: state.overallDown,
@@ -86,17 +86,17 @@ export default function OverallStatus({
     }))
 
   return (
-    <Container size="md" mt="xl">
-      <Center>{icon}</Center>
-      <Title mt="sm" style={{ textAlign: 'center' }} order={1}>
-        {statusString}
-      </Title>
-      <Title mt="sm" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
-        {t('Last updated on', {
-          date: new Date(state.lastUpdate * 1000).toLocaleString(),
-          seconds: currentTime - state.lastUpdate,
-        })}
-      </Title>
+    <div className="mx-container">
+      <div className="mx-hero">
+        <Center>{icon}</Center>
+        <h1>{statusString}</h1>
+        <p>
+          {t('Last updated on', {
+            date: new Date(state.lastUpdate * 1000).toLocaleString(),
+            seconds: currentTime - state.lastUpdate,
+          })}
+        </p>
+      </div>
 
       {/* Upcoming Maintenance */}
       {upcomingMaintenances.length > 0 && (
@@ -116,7 +116,7 @@ export default function OverallStatus({
               <MaintenanceAlert
                 key={`upcoming-${idx}`}
                 maintenance={maintenance}
-                style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
+                style={{ maxWidth: '100%' }}
                 upcoming
               />
             ))}
@@ -129,9 +129,9 @@ export default function OverallStatus({
         <MaintenanceAlert
           key={`active-${idx}`}
           maintenance={maintenance}
-          style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
+          style={{ maxWidth: '100%' }}
         />
       ))}
-    </Container>
+    </div>
   )
 }

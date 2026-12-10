@@ -10,6 +10,7 @@ export type PageConfig = {
     upcomingColor?: string
   }
   customFooter?: string
+  homeUrl?: string
 }
 
 export type MaintenanceConfig = {
@@ -43,6 +44,7 @@ export type MonitorTarget = {
   body?: string
   responseKeyword?: string
   responseForbiddenKeyword?: string
+  responseRegex?: string
   checkProxy?: string
   checkProxyFallback?: boolean
 }

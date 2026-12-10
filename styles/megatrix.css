@@ -1,0 +1,192 @@
+/* Megatrix brand tokens (see headless-cms design system) */
+:root {
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-head: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mx-ok: #059669;
+  --mx-warn: #d97706;
+  --mx-down: #dc2626;
+}
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-body: #f8fafc;
+  --mantine-color-text: #0f172a;
+  --mantine-color-dimmed: #475569;
+  --mx-surface: #ffffff;
+  --mx-border: #e2e8f0;
+  --mx-accent: #2563eb;
+  --mx-bar-empty: #e2e8f0;
+  --logo-ink: #0f172a;
+  --logo-accent: #2563eb;
+}
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-body: #0d0e10;
+  --mantine-color-text: #f5f5f7;
+  --mantine-color-dimmed: #9ba0a8;
+  --mx-surface: #141518;
+  --mx-border: #232428;
+  --mx-accent: #60a5fa;
+  --mx-bar-empty: #2a2b30;
+  --logo-ink: #f5f5f7;
+  --logo-accent: #60a5fa;
+  --mx-ok: #34d399;
+  --mx-down: #f87171;
+  --mx-warn: #fbbf24;
+}
+html,
+body {
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  font-family: var(--font-body);
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-head);
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--mx-accent);
+}
+.mx-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.mx-header {
+  border-bottom: 1px solid var(--mx-border);
+  background: var(--mantine-color-body);
+}
+.mx-header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mx-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mx-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mantine-color-text);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.mx-nav a:hover {
+  color: var(--mx-accent);
+}
+.mx-nav a.mx-primary {
+  background: var(--mx-accent);
+  color: #fff;
+}
+:root[data-mantine-color-scheme='dark'] .mx-nav a.mx-primary {
+  color: #0d0e10;
+}
+.mx-nav a.mx-primary:hover {
+  color: #fff;
+  filter: brightness(0.92);
+}
+:root[data-mantine-color-scheme='dark'] .mx-nav a.mx-primary:hover {
+  color: #0d0e10;
+}
+.mx-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--mantine-color-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mx-icon-btn:hover {
+  color: var(--mx-accent);
+}
+.mx-hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.mx-hero h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin: 16px 0 8px;
+}
+.mx-hero p {
+  margin: 0;
+  color: var(--mantine-color-dimmed);
+  font-size: 15px;
+}
+.mx-section {
+  margin-bottom: 32px;
+}
+.mx-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 12px;
+}
+.mx-section-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+.mx-section-head span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.mx-card {
+  background: var(--mx-surface);
+  border: 1px solid var(--mx-border);
+  border-radius: 12px;
+}
+.mx-row {
+  padding: 16px 20px 18px;
+  border-bottom: 1px solid var(--mx-border);
+}
+.mx-row:last-child {
+  border-bottom: 0;
+}
+.mx-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.mx-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.mx-row-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.mx-row-name a:hover {
+  color: var(--mx-accent);
+}
+.mx-uptime {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mantine-color-dimmed);
+}
+.mx-footer {
+  border-top: 1px solid var(--mx-border);
+  margin-top: 48px;
+  padding: 24px 0 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--mantine-color-dimmed);
+}

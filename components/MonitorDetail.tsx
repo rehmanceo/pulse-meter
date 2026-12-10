@@ -3,7 +3,6 @@ import { MonitorState, MonitorTarget } from '@/types/config'
 import { IconAlertCircle, IconAlertTriangle, IconCircleCheck } from '@tabler/icons-react'
 import DetailChart from './DetailChart'
 import DetailBar from './DetailBar'
-import { getColor } from '@/util/color'
 import { maintenances } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
@@ -31,11 +30,11 @@ export default function MonitorDetail({
   let statusIcon =
     state.incident[monitor.id].slice(-1)[0].end === null ? (
       <IconAlertCircle
-        style={{ width: '1.25em', height: '1.25em', color: '#b91c1c', marginRight: '3px' }}
+        style={{ width: '1.25em', height: '1.25em', color: 'var(--mx-down)' }}
       />
     ) : (
       <IconCircleCheck
-        style={{ width: '1.25em', height: '1.25em', color: '#059669', marginRight: '3px' }}
+        style={{ width: '1.25em', height: '1.25em', color: 'var(--mx-ok)' }}
       />
     )
 
@@ -50,8 +49,7 @@ export default function MonitorDetail({
         style={{
           width: '1.25em',
           height: '1.25em',
-          color: '#fab005',
-          marginRight: '3px',
+          color: 'var(--mx-warn)',
         }}
       />
     )
@@ -64,41 +62,36 @@ export default function MonitorDetail({
 
   const uptimePercent = (((totalTime - downTime) / totalTime) * 100).toPrecision(4)
 
-  // Conditionally render monitor name with or without hyperlink based on monitor.url presence
+  const nameInner = (
+    <>
+      {statusIcon} {monitor.name}
+    </>
+  )
   const monitorNameElement = (
-    <Text mt="sm" fw={700} style={{ display: 'inline-flex', alignItems: 'center' }}>
+    <span className="mx-row-name">
       {monitor.statusPageLink ? (
-        <a
-          href={monitor.statusPageLink}
-          target="_blank"
-          style={{ display: 'inline-flex', alignItems: 'center', color: 'inherit' }}
-        >
-          {statusIcon} {monitor.name}
+        <a href={monitor.statusPageLink} target="_blank" rel="noopener">
+          {nameInner}
         </a>
       ) : (
-        <>
-          {statusIcon} {monitor.name}
-        </>
+        nameInner
       )}
-    </Text>
+    </span>
   )
 
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div className="mx-row-top">
         {monitor.tooltip ? (
           <Tooltip label={monitor.tooltip}>{monitorNameElement}</Tooltip>
         ) : (
           monitorNameElement
         )}
-
-        <Text mt="sm" fw={700} style={{ display: 'inline', color: getColor(uptimePercent, true) }}>
-          {t('Overall', { percent: uptimePercent })}
-        </Text>
+        <span className="mx-uptime">{t('Overall', { percent: uptimePercent })}</span>
       </div>
 
       <DetailBar monitor={monitor} state={state} />
-      {!monitor.hideLatencyChart && <DetailChart monitor={monitor} state={state} />}
+      {monitor.hideLatencyChart === false && <DetailChart monitor={monitor} state={state} />}
     </>
   )
 }

@@ -39,7 +39,7 @@ async function httpResponseBasicCheck(
     }
   }
 
-  if (monitor.responseKeyword || monitor.responseForbiddenKeyword) {
+  if (monitor.responseKeyword || monitor.responseForbiddenKeyword || monitor.responseRegex) {
     // Only read response body if we have a keyword to check
     const responseBody = await bodyReader()
 
@@ -51,6 +51,12 @@ async function httpResponseBasicCheck(
         }, not found in response (truncated to 100 chars): ${responseBody.slice(0, 100)}`
       )
       return "HTTP response doesn't contain the configured keyword"
+    }
+
+    // MUST match responseRegex (used to read one component out of a JSON status feed)
+    if (monitor.responseRegex && !new RegExp(monitor.responseRegex).test(responseBody)) {
+      console.log(`${monitor.name} expected regex ${monitor.responseRegex}, no match in response`)
+      return "HTTP response doesn't match the configured pattern"
     }
 
     // MUST NOT contain responseForbiddenKeyword
@@ -307,7 +313,7 @@ export async function getStatus(
     try {
       let headers = new Headers(monitor.headers as any)
       if (!headers.has('user-agent')) {
-        headers.set('user-agent', 'UptimeFlare/1.0 (+https://github.com/lyc8503/UptimeFlare)')
+        headers.set('user-agent', 'MegatrixStatus/1.0 (+https://status.megatrix.io)')
       }
 
       const response = await fetchTimeout(monitor.target, monitor.timeout || 10000, {
