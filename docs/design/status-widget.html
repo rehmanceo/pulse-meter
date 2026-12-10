@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#e9edf3;padding:48px;width:1280px}
+h1{font-family:'Schibsted Grotesk';font-weight:800;font-size:28px;letter-spacing:-.02em;color:#0f172a}
+.sub{color:#475569;font-size:15px;margin:6px 0 32px}
+h2{font-family:'Schibsted Grotesk';font-weight:700;font-size:16px;color:#0f172a;margin:0 0 12px;letter-spacing:-.01em}
+.panel{border-radius:16px;overflow:hidden;margin-bottom:28px;border:1px solid #d5dbe5}
+.light{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#475569;--accent:#2563eb;--ok:#059669;--warn:#d97706;--down:#dc2626;--okbg:#ecfdf5;--warnbg:#fffbeb;--downbg:#fef2f2}
+.dark{--bg:#0d0e10;--surface:#141518;--border:#232428;--text:#f5f5f7;--muted:#9ba0a8;--accent:#60a5fa;--ok:#34d399;--warn:#fbbf24;--down:#f87171;--okbg:#0f2a22;--warnbg:#2b2210;--downbg:#2f1517}
+.footer{background:var(--bg);color:var(--text);padding:28px 40px;display:flex;justify-content:space-between;align-items:center}
+.copy{font-size:14px;color:var(--muted)}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+/* The widget */
+.sw{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.sw .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.sw .dot:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--c);opacity:.35}
+.sw .arrow{color:var(--muted);font-size:13px;margin-left:2px}
+.sw.ok{--c:var(--ok)}.sw.warn{--c:var(--warn)}.sw.down{--c:var(--down)}
+.row{display:flex;gap:20px;align-items:center;padding:28px 40px;background:var(--bg);flex-wrap:wrap}
+.lab{font-size:12px;color:var(--muted);width:100%;margin-bottom:-8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.sw.lg{height:44px;padding:0 18px 0 16px;font-size:15px;gap:12px}
+.card{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface);min-width:330px}
+.card .t{font-family:'Schibsted Grotesk';font-weight:700;font-size:15px;color:var(--text)}
+.card .s{font-size:13px;color:var(--muted)}
+.card .ic{width:36px;height:36px;border-radius:50%;background:var(--bgc);display:flex;align-items:center;justify-content:center}
+.card .ic i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card.ok{--c:var(--ok);--bgc:var(--okbg)}.card.warn{--c:var(--warn);--bgc:var(--warnbg)}.card.down{--c:var(--down);--bgc:var(--downbg)}
+.card .go{margin-left:auto;color:var(--accent);font-size:13px;font-weight:600}
+.note{font-size:13px;color:#475569;margin-top:8px;line-height:1.6}
+</style></head><body>
+<h1>Status widget: footer</h1>
+<p class="sub">Live indicator linking to status.megatrix.io. Reads one JSON endpoint; colour and text follow the current status. Same widget on Megatrix, SlotLink and GlassHouse.</p>
+
+<h2>1. In the footer, light and dark</h2>
+<div class="panel light"><div class="footer"><span class="copy">© 2026 Megatrix. All rights reserved.</span><a class="sw ok"><span class="dot"></span>All systems operational<span class="arrow">→</span></a></div></div>
+<div class="panel dark"><div class="footer"><span class="copy">© 2026 Megatrix. All rights reserved.</span><a class="sw ok"><span class="dot"></span>All systems operational<span class="arrow">→</span></a></div></div>
+
+<h2>2. States</h2>
+<div class="panel light">
+ <div class="row"><span class="lab">Light</span>
+  <a class="sw ok"><span class="dot"></span>All systems operational<span class="arrow">→</span></a>
+  <a class="sw warn"><span class="dot"></span>Some systems have issues<span class="arrow">→</span></a>
+  <a class="sw down"><span class="dot"></span>Service disruption<span class="arrow">→</span></a>
+ </div></div>
+<div class="panel dark">
+ <div class="row"><span class="lab">Dark</span>
+  <a class="sw ok"><span class="dot"></span>All systems operational<span class="arrow">→</span></a>
+  <a class="sw warn"><span class="dot"></span>Some systems have issues<span class="arrow">→</span></a>
+  <a class="sw down"><span class="dot"></span>Service disruption<span class="arrow">→</span></a>
+ </div></div>
+
+<h2>3. Larger card variant (footer column or contact page)</h2>
+<div class="panel light"><div class="row">
+ <div class="card ok"><div class="ic"><i></i></div><div><div class="t">All systems operational</div><div class="s">Updated just now</div></div><span class="go">View status →</span></div>
+ <div class="card warn"><div class="ic"><i></i></div><div><div class="t">Some systems have issues</div><div class="s">We're looking into it</div></div><span class="go">View status →</span></div>
+</div></div>
+<div class="panel dark"><div class="row">
+ <div class="card ok"><div class="ic"><i></i></div><div><div class="t">All systems operational</div><div class="s">Updated just now</div></div><span class="go">View status →</span></div>
+ <div class="card down"><div class="ic"><i></i></div><div><div class="t">Service disruption</div><div class="s">Our team is on it</div></div><span class="go">View status →</span></div>
+</div></div>
+
+<h2>4. Compact (mobile footer)</h2>
+<div class="panel light" style="width:390px"><div class="row" style="padding:20px">
+ <a class="sw ok" style="height:32px;font-size:13px"><span class="dot"></span>All systems operational<span class="arrow">→</span></a></div></div>
+<p class="note">Spec: 36px pill, 14px IBM Plex Sans 500, 1px border, surface background. 8px status dot with a soft ring (static, no glow; the ring pulses once on load, not continuously; none with reduced motion). Green #059669 / #34D399, amber #D97706 / #FBBF24, red #DC2626 / #F87171. Links to https://status.megatrix.io. Text: "All systems operational" / "Some systems have issues" / "Service disruption".</p>
+</body></html>
