@@ -11,7 +11,7 @@ const pageConfig: PageConfig = {
     { link: 'https://megatrix.io/contact', label: 'Contact', highlight: true },
   ],
   group: {
-    'Megatrix': ['web', 'web_api', 'database', 'cms', 'slotlink', 'glasshouse'],
+    'Megatrix': ['web', 'web_api', 'database', 'slotlink', 'glasshouse'],
     'Cloudflare': ['cf_workers', 'cf_assets', 'cf_d1', 'cf_r2', 'cf_kv', 'cf_access', 'cf_turnstile', 'cf_cdn'],
     'HighLevel': ['ghl_api', 'ghl_contacts', 'ghl_conversations', 'ghl_calendars', 'ghl_opportunities', 'ghl_workflows', 'ghl_forms', 'ghl_emails', 'ghl_phone', 'ghl_funnels'],
   },
@@ -48,15 +48,16 @@ const workerConfig: WorkerConfig = {
       responseKeyword: '"ok":true',
       hideLatencyChart: true,
     },
-    {
-      id: 'cms',
-      name: 'Content Management (WordPress)',
-      method: 'GET',
-      target: 'https://studio.megatrix.io/wp-json/',
-      tooltip: 'Headless WordPress that feeds the site',
-      expectedCodes: [200],
-      hideLatencyChart: true,
-    },
+    // TODO: enable once studio.megatrix.io allows the status checker (WAF skip rule for user agent "MegatrixStatus")
+    // {
+    //   id: 'cms',
+    //   name: 'Content Management (WordPress)',
+    //   method: 'GET',
+    //   target: 'https://studio.megatrix.io/wp-json/',
+    //   tooltip: 'Headless WordPress that feeds the site',
+    //   expectedCodes: [200],
+    //   hideLatencyChart: true,
+    // },
     {
       id: 'slotlink',
       name: 'SlotLink',
